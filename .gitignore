@@ -1,0 +1,37 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+client_secret*.json
+credentials*.json
+token*.json
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Generated media, temp files & cache
+output/shorts/*.mp4
+output/shorts/*.srt
+output/shorts/*.ass
+output/shorts/*.json
+output/long/*.mp4
+output/long/*.srt
+output/long/*.ass
+output/long/*.json
+output/work/
+cache/pexels/*
+!cache/pexels/.gitkeep
+*.tmp
+*.log
+
+# Large local models & binaries (download locally)
+assets/voices/*.onnx
+assets/voices/*.onnx.json
+assets/piper/
+assets/music/*.mp3
+assets/music/*.wav

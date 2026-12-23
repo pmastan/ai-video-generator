@@ -1,0 +1,97 @@
+# Default configuration for the Automated AI Video Generator.
+# All values can be overridden via CLI flags or a batch topics YAML file.
+
+paths:
+  output_dir: output
+  cache_dir: cache/pexels
+  music_dir: assets/music
+  voices_dir: assets/voices
+  fonts_dir: assets/fonts
+
+video:
+  fps: 30
+  video_codec: libx264
+  audio_codec: aac
+  audio_bitrate: 192k
+  crf: 22
+  preset: medium
+  pixel_format: yuv420p
+  # Clip transition cadence (seconds per visual clip change)
+  short_clip_duration: 4.0
+  long_clip_duration: 7.0
+  # Background music mixing (0.0 to 1.0)
+  music_volume: 0.12
+  voice_volume: 1.0
+  fade_out_seconds: 1.5
+  # Include an opening hook title overlay (seconds; 0 disables)
+  title_overlay_seconds: 3.0
+
+profiles:
+  short:
+    width: 1080
+    height: 1920
+    orientation: portrait
+    min_duration: 30
+    max_duration: 60
+    default_duration: 45
+    words_per_minute: 155
+    subtitle_font_size: 72
+    subtitle_margin_v: 420
+    subtitle_max_chars: 22
+    subtitle_max_lines: 2
+    subtitle_font_name: Arial
+    subtitle_outline: 5
+
+  long:
+    width: 1920
+    height: 1080
+    orientation: landscape
+    min_duration: 300
+    max_duration: 600
+    default_duration: 360
+    words_per_minute: 150
+    subtitle_font_size: 46
+    subtitle_margin_v: 68
+    subtitle_max_chars: 46
+    subtitle_max_lines: 2
+    subtitle_font_name: Arial
+    subtitle_outline: 3
+
+tts:
+  # Piper TTS settings
+  model_path: assets/voices/en_US-lessac-medium.onnx
+  length_scale: 1.0     # < 1.0 faster, > 1.0 slower
+  noise_scale: 0.667
+  noise_w: 0.8
+  sentence_silence: 0.25
+  sample_rate: 22050
+
+pexels:
+  per_page: 12
+  min_clip_duration: 4
+  max_clip_duration: 45
+  request_timeout: 30
+  download_timeout: 90
+  # Avoid re-using the exact same clip consecutively when enough clips exist
+  allow_clip_reuse: true
+
+script:
+  # "auto" tries Ollama if USE_OLLAMA=true and reachable, otherwise uses built-in generator
+  provider: auto
+  language: en
+  tone: engaging
+  # Default call-to-action appended to scripts
+  short_cta: "Follow for more quick insights every day."
+  long_cta: "If you found this video helpful, consider subscribing and sharing your thoughts in the comments."
+
+metadata:
+  # Default template placeholders: {topic}, {title}, {mode}, {duration_label}, {hashtags}
+  default_description_footer: "\n\n---\nGenerated locally with Python, Piper TTS, Pexels, and FFmpeg."
+  default_hashtags_short:
+    - "#Shorts"
+    - "#Facts"
+    - "#Learning"
+  default_hashtags_long:
+    - "#Education"
+    - "#DeepDive"
+    - "#Documentary"

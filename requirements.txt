@@ -1,0 +1,10 @@
+# Core Python dependencies
+requests>=2.31.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+PyYAML>=6.0.1,<7.0.0
+Pillow>=10.3.0,<12.0.0
+
+# Free local AI voice generation (Piper TTS)
+# Note: On Windows, you can install piper-tts via pip OR download the standalone
+# piper Windows binary release. Both are supported by src/tts_piper.py.
+piper-tts>=1.2.0

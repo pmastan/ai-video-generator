@@ -1,0 +1,39 @@
+# Example batch configuration for generating multiple Shorts and/or Long videos.
+# Run with: python main.py batch --config config/topics.example.yaml
+
+jobs:
+  - topic: "5 Morning Habits That Boost Focus"
+    mode: short
+    duration: 45
+    title: "5 Morning Habits That Quietly Double Your Focus"
+    description: "Small science-backed morning habits to start your day with clarity and deep focus."
+    tags:
+      - focus
+      - productivity
+      - morning habits
+      - self improvement
+    keywords:
+      - morning sunlight
+      - drinking water morning
+      - journaling notebook
+      - coffee desk
+      - focused person working
+    music_file: ""   # Optional path to a track in assets/music/
+
+  - topic: "How Deep Ocean Exploration Works"
+    mode: long
+    duration: 330
+    title: "How Scientists Actually Explore the Deepest Parts of the Ocean"
+    description: "From extreme pressure and total darkness to autonomous submersibles and sonar mapping, discover how humanity explores the abyss."
+    tags:
+      - ocean
+      - science
+      - documentary
+      - deep sea
+    keywords:
+      - deep ocean underwater
+      - submarine ocean
+      - marine biology coral
+      - ocean waves aerial
+      - research vessel sea
+    music_file: ""
